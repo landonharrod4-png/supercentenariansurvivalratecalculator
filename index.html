@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supercentenarian Binomial Survival Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Supercentenarian Binomial Survival Calculator</h1>
+      <p class="subtitle">
+        Live Start Date (Eastern Time): <strong id="est-date-display">Loading...</strong>
+        <span class="badge" id="est-clock">12:00 AM ET Auto-Sync</span>
+      </p>
+    </header>
+
+    <section class="controls-card">
+      <div class="control-grid">
+        <div class="control-group full-width">
+          <label for="preset-select">Milestone Date Preset (Auto-sets n &amp; Target Date)</label>
+          <select id="preset-select">
+            <option value="custom">-- Custom Date / Manual Parameters --</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="target-date">Target Date</label>
+          <input type="date" id="target-date" />
+          <small id="days-elapsed-label">0 days from start date</small>
+        </div>
+
+        <div class="control-group">
+          <label for="annual-survival">365-Day Survival Rate (%)</label>
+          <input type="number" id="annual-survival" value="45" min="0.1" max="99.9" step="0.1" />
+          <small>Default: 45% per 365 days</small>
+        </div>
+
+        <div class="control-group">
+          <label for="pool-n">Candidate Pool Size (n)</label>
+          <input type="number" id="pool-n" value="4" min="1" max="1000" step="1" />
+          <small>Max eligible individuals</small>
+        </div>
+
+        <div class="control-group">
+          <label for="target-k">Target Survivor Count (k)</label>
+          <input type="number" id="target-k" value="4" min="0" max="1000" step="1" />
+          <small>Highlight exact &amp; cumulative odds</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="stat-card highlight">
+        <span class="stat-label">Exact Odds: P(X = <span class="k-val">4</span>)</span>
+        <span class="stat-value" id="stat-exact">--%</span>
+        <span class="stat-sub" id="stat-exact-odds">1 in --</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">At Least: P(X &ge; <span class="k-val">4</span>)</span>
+        <span class="stat-value" id="stat-at-least">--%</span>
+        <span class="stat-sub" id="stat-at-least-odds">1 in --</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">At Most: P(X &le; <span class="k-val">4</span>)</span>
+        <span class="stat-value" id="stat-at-most">--%</span>
+        <span class="stat-sub" id="stat-at-most-odds">1 in --</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Most Likely / Expected</span>
+        <span class="stat-value" id="stat-mode">--</span>
+        <span class="stat-sub" id="stat-mean">Mean: --</span>
+      </div>
+    </section>
+
+    <section class="chart-card">
+      <h2>Probability Distribution</h2>
+      <div id="chart-container" class="chart-container"></div>
+    </section>
+
+    <section class="table-card">
+      <h2>Full Distribution Table</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Survivors (k)</th>
+              <th>Exact Probability</th>
+              <th>Approx. Odds</th>
+              <th>At Least (&ge; k)</th>
+              <th>At Most (&le; k)</th>
+            </tr>
+          </thead>
+          <tbody id="distribution-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
