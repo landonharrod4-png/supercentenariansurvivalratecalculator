@@ -31,7 +31,7 @@ function daysBetween(startStr, endStr) {
 }
 
 // Log-space binomial PMF to prevent overflow for large n (e.g., n = 271)
-const logFactCache = [0];
+const logFactCache = [0, 0];
 function logFactorial(n) {
   for (let i = logFactCache.length; i <= n; i++) {
     logFactCache[i] = logFactCache[i - 1] + Math.log(i);
